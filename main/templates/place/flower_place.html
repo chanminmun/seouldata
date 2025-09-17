@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관광 명소</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'css/main/flower_place.css' %}">
+</head>
+<body class="bg-white font-sans">
+  {% include 'layout/menu.html' %}
+  
+  <div class="p-5">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <!-- 헤더 -->
+      <div class="text-left mb-8">
+        <h1 class="text-m mb-4 pl-16">📍총 6건</h1>
+      </div>
+
+      <!-- 카드 컨테이너 -->
+      <div class="card-container rounded-3xl p-8 mx-auto max-w-6xl">
+        <h2 class="text-5xl font-bold text-center text-white mb-12" style="font-family: 'Arial Black', sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Cherry Blossom Spot</h2>
+        
+        <!-- 슬라이더 컨테이너 -->
+        <div class="relative">
+          <div class="flex justify-center items-center space-x-6 mb-8" id="cardSlider">
+          </div>
+          
+          <!--하단 슬라이드 버튼 -->
+          <div class="flex justify-center space-x-4">
+            <button id="prevBtn" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">
+              ←
+            </button>
+            <button id="nextBtn" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  // 목업 데이터는 여기 유지
+  const places = [
+    {
+      id: 'yeouido',
+      name: '여의도 한강공원',
+      image: '{% static "img/flower/flower.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="yeouido" %}'
+    },
+    {
+      id: 'seoul_forest',
+      name: '서울숲',
+      image: '{% static "img/flower/flower2.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="seoul_forest" %}'
+    },
+    {
+      id: 'seoul_children_park',
+      name: '서울어린이대공원',
+      image: '{% static "img/flower/flower3.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="seoul_children_park" %}'
+    },
+    {
+      id: 'jungnangcheon',
+      name: '중랑천',
+      image: '{% static "img/flower/flower4.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="jungnangcheon" %}'
+    },
+    {
+      id: 'seoul_dreamforest',
+      name: '북서울꿈의숲',
+      image: '{% static "img/flower/flower5.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="seoul_dreamforest" %}'
+    },
+    {
+      id: 'National_Cemetery',
+      name: '국립서울현충원',
+      image: '{% static "img/flower/flower6.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="National_Cemetery" %}'
+    }
+  ];
+</script>
+  <script src="{% static 'js/slider/flower_slider.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관광 명소</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'css/main/trip_place.css' %}">
+</head>
+<body class="bg-white font-sans">
+  {% include 'layout/menu.html' %}
+  
+  <div class="p-5">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <!-- 헤더 -->
+      <div class="text-left mb-8">
+        <h1 class="text-m mb-4 pl-16">📍총 6건</h1>
+      </div>
+
+      <!-- 카드 컨테이너 -->
+      <div class="card-container rounded-3xl p-8 mx-auto max-w-6xl">
+        <h2 class="text-5xl font-bold text-center text-white mb-12" style="font-family: 'Arial Black', sans-serif; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Travel Course Spot</h2>
+        
+        <!-- 슬라이더 컨테이너 -->
+        <div class="relative">
+          <div class="flex justify-center items-center space-x-6 mb-8" id="cardSlider">
+          </div>
+          
+          <!--하단 슬라이드 버튼 -->
+          <div class="flex justify-center space-x-4">
+            <button id="prevBtn" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">
+              ←
+            </button>
+            <button id="nextBtn" class="nav-button w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl">
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  // 목업 데이터는 여기 유지
+  const places = [
+    {
+      id: 'Namsan_Tower',
+      name: '남산서울타워',
+      image: '{% static "img/namsan_tower/Namsan_Tower.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="Namsan_Tower" %}'
+    },
+    {
+      id: 'Dongdaemun Design Plaza',
+      name: '동대문디자인플라자',
+      image: '{% static "img/ddp/DDP.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="Dongdaemun Design Plaza" %}'
+    },
+    {
+      id: 'myeongdong',
+      name: '명동',
+      image: '{% static "img/myeongdong/myeongdong.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="myeongdong" %}'
+    },
+    {
+      id: 'lotteworld',
+      name: '롯데월드',
+      image: '{% static "img/lotteworld/lotteworld.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="lotteworld" %}'
+    },
+    {
+      id: 'olympic_park',
+      name: '올림픽 공원',
+      image: '{% static "img/olympic/olympic_park_1.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="olympic_park" %}'
+    },
+    {
+      id: 'jongro',
+      name: '북촌 한옥마을',
+      image: '{% static "img/jongro/jongro_4.jpg" %}',
+      url: '{% url "flower_course_detail" place_name="jongro" %}'
+    }
+  ];
+</script>
+  <script src="{% static 'js/slider/flower_slider.js' %}"></script>
+</body>
+</html>
